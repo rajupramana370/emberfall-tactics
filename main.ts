@@ -19,6 +19,11 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Emberfall Tactics: a turn-based tactics game on a burning grid. This entrypoint hands the
+// static game/ folder and its screenshots to the dossier builder, exactly as the kit intends.
+const ENTRY_TITLE = 'Emberfall Tactics';
+console.log(`Packing ${ENTRY_TITLE} for the judges...`);
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
